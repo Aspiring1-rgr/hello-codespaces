@@ -1,9 +1,20 @@
 import { Post } from '../db/models/post.js'
 import { User } from '../db/models/user.js'
-
+import { broadcastNewRecipe } from '../socket.js'
 export async function createPost(userId, { title, contents, tags, imageUrl }) {
-  const post = new Post({ title, author: userId, contents, tags, imageUrl })
-  return await post.save()
+  const post = new Post({
+    title,
+    author: userId,
+    contents,
+    tags,
+    imageUrl,
+  })
+
+  const savedPost = await post.save()
+
+  broadcastNewRecipe(savedPost)
+
+  return savedPost
 }
 export async function listPosts(
   query = {},

@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async'
 const queryClient = new QueryClient()
 import { ApolloProvider } from '@apollo/client/react/index.js'
 import { ApolloClient, InMemoryCache } from '@apollo/client/core/index.js'
+import { RecipeNotification } from './components/RecipeNotification.jsx'
 const apolloClient = new ApolloClient({
   uri: import.meta.env.VITE_GRAPHQL_URL,
   cache: new InMemoryCache(),
@@ -15,7 +16,10 @@ export function App({ children }) {
     <HelmetProvider>
       <ApolloProvider client={apolloClient}>
         <QueryClientProvider client={queryClient}>
-          <AuthContextProvider>{children}</AuthContextProvider>
+          <AuthContextProvider>
+            {children}
+            <RecipeNotification />
+          </AuthContextProvider>
         </QueryClientProvider>
       </ApolloProvider>
     </HelmetProvider>
